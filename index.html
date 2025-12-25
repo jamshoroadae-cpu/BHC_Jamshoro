@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BHC JAMSHORO VERIFIED</title>
+<style>
+body{font-family:Arial;background:#f4f6f8;padding:20px}
+.box{background:#fff;padding:20px;border-radius:8px;max-width:400px;margin:auto}
+input,button{width:100%;padding:12px;margin-top:10px;font-size:16px}
+button{background:#0a7cff;color:#fff;border:none;border-radius:5px}
+.card{background:#fff;padding:15px;margin-top:10px;border-radius:8px}
+.hidden{display:none}
+</style>
+</head>
+<body>
+
+<div class="box" id="loginBox">
+<h3>Login</h3>
+<input id="user" placeholder="Username">
+<input id="pass" type="password" placeholder="Password">
+<button onclick="login()">Login</button>
+<p id="msg" style="color:red"></p>
+</div>
+
+<div class="box hidden" id="searchBox">
+<h3>BHC JAMSHORO VERIFIED</h3>
+<input id="q" placeholder="Search Name / CNIC / Mobile" onkeyup="search()">
+<div id="res"></div>
+</div>
+
+<script>
+const USER="bhcjamshoro";
+const PASS="BHC@2025";
+const API="https://script.google.com/macros/s/AKfycbwOBv4btiwOmW1oegqo1PzxG2Ct38uHVHQnUGJ3xe5IFCsL2pcT5odF8YMRLn0HZgWu/exec";
+
+function login(){
+  if(user.value===USER && pass.value===PASS){
+    loginBox.classList.add("hidden");
+    searchBox.classList.remove("hidden");
+  } else {
+    msg.innerText="Invalid login";
+  }
+}
+
+function search(){
+  let q=document.getElementById("q").value.trim();
+  if(q.length<3){ res.innerHTML=""; return; }
+
+  fetch(API+"?q="+encodeURIComponent(q))
+  .then(r=>r.json())
+  .then(d=>{
+    if(d.length===0){
+      res.innerHTML="<p>No record found</p>";
+      return;
+    }
+
+    let h="";
+    d.forEach(x=>{
+      h+=`
+      <div class="card">
+        <b>Name:</b> ${x.name}<br>
+        <b>Father:</b> ${x.father}<br>
+        <b>CNIC:</b> ${x.cnic}<br>
+        <b>Mobile:</b> ${x.mobile}<br>
+        <b>Address:</b> ${x.village}<br>
+        <b>Taluka:</b> ${x.taluka}<br>
+        <b>District:</b> ${x.district}<br>
+        <b>Bank:</b> ${x.bank}<br>
+        <b>Branch:</b> ${x.branch}
+      </div>`;
+    });
+    res.innerHTML=h;
+  })
+  .catch(()=>{
+    res.innerHTML="<p>Error loading data</p>";
+  });
+}
+</script>
+
+</body>
+</html>
+Muhammad ASAD, 9 min
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BHC JAMSHORO VERIFIED</title>
+<style>
+body{font-family:Arial;background:#f4f6f8;padding:20px}
+.box{background:#fff;padding:20px;border-radius:8px;max-width:400px;margin:auto}
+input,button{width:100%;padding:12px;margin-top:10px;font-size:16px}
+button{background:#0a7cff;color:#fff;border:none;border-radius:5px}
+.card{background:#fff;padding:15px;margin-top:10px;border-radius:8px}
+.hidden{display:none}
+</style>
+</head>
+<body>
+
+<div class="box" id="loginBox">
+<h3>Login</h3>
+<input id="user" placeholder="Username">
+<input id="pass" type="password" placeholder="Password">
+<button onclick="login()">Login</button>
+<p id="msg" style="color:red"></p>
+</div>
+
+<div class="box hidden" id="searchBox">
+<h3>BHC JAMSHORO VERIFIED</h3>
+<input id="q" placeholder="Search Name / CNIC / Mobile" onkeyup="search()">
+<div id="res"></div>
+</div>
+
+<script>
+const USER="bhcjamshoro";
+const PASS="BHC@2025";
+const API="https://script.google.com/macros/s/AKfycbwOBv4btiwOmW1oegqo1PzxG2Ct38uHVHQnUGJ3xe5IFCsL2pcT5odF8YMRLn0HZgWu/exec";
+
+function login(){
+  if(user.value===USER && pass.value===PASS){
+    loginBox.classList.add("hidden");
+    searchBox.classList.remove("hidden");
+  } else {
+    msg.innerText="Invalid login";
+  }
+}
+
+function search(){
+  let q=document.getElementById("q").value.trim();
+  if(q.length<3){ res.innerHTML=""; return; }
+
+  fetch(API+"?q="+encodeURIComponent(q))
+  .then(r=>r.json())
+  .then(d=>{
+    if(d.length===0){
+      res.innerHTML="<p>No record found</p>";
+      return;
+    }
+
+    let h="";
+    d.forEach(x=>{
+      h+=`
+      <div class="card">
+        <b>Name:</b> ${x.name}<br>
+        <b>Father:</b> ${x.father}<br>
+        <b>CNIC:</b> ${x.cnic}<br>
+        <b>Mobile:</b> ${x.mobile}<br>
+        <b>Address:</b> ${x.village}<br>
+        <b>Taluka:</b> ${x.taluka}<br>
+        <b>District:</b> ${x.district}<br>
+        <b>Bank:</b> ${x.bank}<br>
+        <b>Branch:</b> ${x.branch}
+      </div>`;
+    });
+    res.innerHTML=h;
+  })
+  .catch(()=>{
+    res.innerHTML="<p>Error loading data</p>";
+  });
+}
+</script>
+
+</body>
+</html>
